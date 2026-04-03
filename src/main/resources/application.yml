@@ -1,0 +1,50 @@
+server:
+  tomcat:
+    relaxed-query-chars: "|,{,},[,]"
+  port: 8081
+
+spring:
+  servlet:
+    multipart:
+      max-request-size: 10000MB
+      max-file-size: 10024MB
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/WMS?test0001useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+  jackson:
+    property-naming-strategy: UPPER_CAMEL_CASE
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  data:
+    redis:
+      host: 192.168.247.137
+      port: 6379
+      password: 314159266174zx
+      timeout: 3000ms
+      database: 0
+
+mybatis-plus:
+  mapper-locations: mapper/*.xml
+  global-config:
+    db-config:
+      table-prefix:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+    map-underscore-to-camel-case: false
+  type-aliases-package: com.example.web.entity
+
+os:
+  code: 123456
+
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucket-name: fanfou
+    region: cn-beijing
+
+# 日志配置独立出来，与 server、spring 同级
+logging:
+  level:
+    io.lettuce.core: DEBUG
+    org.springframework.data.redis: DEBUG
